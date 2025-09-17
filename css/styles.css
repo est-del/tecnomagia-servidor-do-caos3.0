@@ -1,0 +1,554 @@
+:root {
+    --neon-cyan: #0ff;
+    --neon-magenta: #f0f;
+    --neon-yellow: #ff0;
+    --neon-green: #0f0;
+    --neon-red: #f00;
+    --dark-bg: #000;
+    --panel-bg: rgba(0, 20, 30, 0.8);
+    --quantum-gradient: linear-gradient(45deg, #0ff, #f0f, #ff0, #0f0);
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    background: var(--dark-bg) radial-gradient(circle at 50% 50%, rgba(0, 255, 255, 0.1) 0%, transparent 70%);
+    color: var(--neon-cyan);
+    font-family: 'Courier New', monospace;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+.quantum-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: 
+    radial-gradient(circle at 20% 20%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255, 0, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 70%, rgba(255, 255, 0, 0.1) 0%, transparent 50%);
+    animation: quantum-shift 20s infinite ease-in-out;
+}
+@keyframes quantum-shift {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    33% { transform: scale(1.1) rotate(120deg); }
+    66% { transform: scale(0.9) rotate(240deg); }
+}
+.main-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+.ritual-panel {
+    border: 2px solid var(--neon-cyan);
+    box-shadow: 
+    0 0 40px rgba(0, 255, 255, 0.4),
+    inset 0 0 40px rgba(0, 255, 255, 0.1);
+    padding: 2rem;
+    margin: 2rem auto;
+    max-width: 1000px;
+    text-align: center;
+    backdrop-filter: blur(15px);
+    background: var(--panel-bg);
+    position: relative;
+    border-radius: 15px;
+    animation: panel-pulse 4s infinite alternate;
+}
+@keyframes panel-pulse {
+    from { 
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4), inset 0 0 20px rgba(0, 255, 255, 0.1);
+    border-color: var(--neon-cyan);
+    }
+    to { 
+    box-shadow: 0 0 60px rgba(0, 255, 255, 0.8), inset 0 0 60px rgba(0, 255, 255, 0.2);
+    border-color: var(--neon-magenta);
+    }
+}
+.title {
+    font-size: 2.5rem;
+    background: var(--quantum-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: title-glow 3s infinite alternate;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 20px var(--neon-cyan);
+}
+@keyframes title-glow {
+    from { filter: drop-shadow(0 0 10px var(--neon-cyan)); }
+    to { filter: drop-shadow(0 0 30px var(--neon-magenta)); }
+}
+.subtitle {
+    color: var(--neon-yellow);
+    font-style: italic;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 10px var(--neon-yellow);
+    font-size: 1.2rem;
+}
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+}
+.input-group label {
+    margin-bottom: 0.5rem;
+    color: var(--neon-green);
+    font-weight: bold;
+    text-align: left;
+}
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin: 5px 0;
+    border-radius: 8px;
+    background: rgba(0, 30, 40, 0.9);
+    border: 2px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    font-family: inherit;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--neon-magenta);
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+}
+input::placeholder, textarea::placeholder {
+    color: rgba(0, 255, 255, 0.5);
+}
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+.button {
+    background: transparent;
+    border: 2px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin: 0.5rem;
+    font-weight: bold;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    font-family: inherit;
+}
+.button:hover {
+    box-shadow: 0 0 30px currentColor;
+    transform: scale(1.05);
+}
+.button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.4), transparent);
+    transition: 0.5s;
+}
+.button:hover::before {
+    left: 100%;
+}
+.button.primary {
+    border-color: var(--neon-magenta);
+    color: var(--neon-magenta);
+    font-size: 1.3rem;
+    padding: 15px 40px;
+}
+.button.gnostic {
+    border-color: var(--neon-green);
+    color: var(--neon-green);
+    background: rgba(0, 255, 0, 0.1);
+}
+.button.collapse {
+    border-color: var(--neon-yellow);
+    color: var(--neon-yellow);
+    background: rgba(255, 255, 0, 0.1);
+    font-size: 1.2rem;
+    padding: 20px 40px;
+    margin: 20px auto;
+    display: block;
+}
+.quantum-display {
+    border: 1px dashed var(--neon-cyan);
+    background: rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s ease;
+}
+.quantum-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 8px;
+    margin: 2rem auto;
+    width: 300px;
+    padding: 20px;
+    background: rgba(0, 255, 255, 0.1);
+    border-radius: 10px;
+}
+.qubit {
+    height: 25px;
+    width: 25px;
+    background: #333;
+    border-radius: 50%;
+    transition: all 0.5s ease;
+    position: relative;
+}
+.qubit.active {
+    background: var(--neon-yellow);
+    box-shadow: 0 0 20px var(--neon-yellow);
+    animation: qubit-pulse 1s infinite alternate;
+}
+@keyframes qubit-pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.2); }
+}
+.visualization-container {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    margin: 20px auto;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+    border: 1px solid var(--neon-cyan);
+    overflow: hidden;
+}
+.merkaba-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+}
+.merkaba-rotation {
+    width: 100%;
+    height: 100%;
+    animation: merkaba-spin 8s linear infinite;
+}
+@keyframes merkaba-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+.sigil-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 15;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--neon-yellow);
+    box-shadow: 0 0 30px var(--neon-yellow);
+    display: none;
+    animation: sigil-pulse 3s infinite ease-in-out;
+}
+@keyframes sigil-pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
+    50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+}
+.sigil-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.witness-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--neon-cyan);
+    box-shadow: 0 0 30px var(--neon-cyan);
+    display: none;
+}
+.witness-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.radiographic-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--neon-magenta);
+    box-shadow: 0 0 20px var(--neon-magenta);
+    animation: radiographic-spin 12s linear infinite;
+    display: none;
+}
+@keyframes radiographic-spin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+.radiographic-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.pantacle-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+    width: 300px;
+    height: 300px;
+    opacity: 0.7;
+    pointer-events: none;
+    display: none;
+}
+.pantacle-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.frequency-display {
+    background: rgba(0, 255, 255, 0.1);
+    border: 1px solid var(--neon-cyan);
+    padding: 15px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+.status-panel {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: var(--panel-bg);
+    border: 1px solid var(--neon-green);
+    padding: 15px;
+    border-radius: 8px;
+    max-width: 300px;
+    z-index: 1000;
+}
+.config-panel {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--panel-bg);
+    border: 1px solid var(--neon-yellow);
+    padding: 15px;
+    border-radius: 8px;
+    z-index: 1000;
+}
+.config-toggle {
+    cursor: pointer;
+    color: var(--neon-yellow);
+    text-decoration: underline;
+    margin-bottom: 10px;
+}
+#config-form {
+    display: none;
+}
+.lunar-phase {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--neon-yellow);
+    position: relative;
+    margin: 0 10px;
+    box-shadow: 0 0 15px var(--neon-yellow);
+}
+.solfeggio-frequencies {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 10px;
+    margin: 15px 0;
+}
+.freq-button {
+    padding: 8px 12px;
+    border: 1px solid var(--neon-cyan);
+    background: transparent;
+    color: var(--neon-cyan);
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 12px;
+    transition: all 0.3s;
+}
+.freq-button:hover, .freq-button.active {
+    background: var(--neon-cyan);
+    color: var(--dark-bg);
+    box-shadow: 0 0 15px var(--neon-cyan);
+}
+.sacred-geometry {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.3;
+}
+.energy-field {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    border: 1px solid var(--neon-magenta);
+    border-radius: 50%;
+    animation: energy-pulse 3s infinite ease-in-out;
+}
+@keyframes energy-pulse {
+    0%, 100% { 
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.3;
+    }
+    50% { 
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 0.7;
+    }
+}
+.manifestation-code {
+    font-family: 'Courier New', monospace;
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    color: var(--neon-magenta);
+    text-shadow: 0 0 10px var(--neon-magenta);
+}
+.encryption-indicator {
+    color: var(--neon-green);
+    font-size: 0.9rem;
+    margin-top: 10px;
+}
+.workflow-status {
+    background: rgba(0, 255, 0, 0.1);
+    border: 1px solid var(--neon-green);
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+.audio-visualizer {
+    display: flex;
+    align-items: end;
+    height: 60px;
+    gap: 2px;
+    justify-content: center;
+    margin: 15px 0;
+    display: none;
+}
+.audio-bar {
+    width: 4px;
+    background: var(--neon-cyan);
+    border-radius: 2px;
+    animation: audio-dance 0.5s infinite ease-in-out;
+}
+@keyframes audio-dance {
+    0%, 100% { height: 10px; }
+    50% { height: 40px; }
+}
+/* SEÇÕES DE RITUAL - ESTILOS APRIMORADOS */
+.ritual-section {
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 15px;
+    background: rgba(0, 30, 40, 0.7);
+    border: 2px solid;
+    text-align: center;
+    display: none;
+    animation: fadeIn 1s ease-in-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.gnostic-section {
+    border-color: var(--neon-green);
+    background: rgba(0, 50, 0, 0.3);
+}
+.collapse-section {
+    border-color: var(--neon-yellow);
+    background: rgba(50, 50, 0, 0.3);
+}
+.release-section {
+    border-color: var(--neon-magenta);
+    background: rgba(50, 0, 50, 0.3);
+}
+.ritual-title {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px currentColor;
+}
+.gnostic-section .ritual-title { color: var(--neon-green); }
+.collapse-section .ritual-title { color: var(--neon-yellow); }
+.release-section .ritual-title { color: var(--neon-magenta); }
+.timer-display {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin: 20px 0;
+    text-shadow: 0 0 20px currentColor;
+}
+.gnostic-section .timer-display { color: var(--neon-green); }
+.collapse-section .timer-display { color: var(--neon-yellow); }
+.instructions {
+    margin: 20px 0;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+.hidden { display: none; }
+.success-message {
+    color: var(--neon-green);
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin: 20px 0;
+    text-shadow: 0 0 10px var(--neon-green);
+}
+@media (max-width: 768px) {
+    .form-grid {
+    grid-template-columns: 1fr;
+    }
+    .visualization-container {
+    width: 300px;
+    height: 300px;
+    }
+    .title {
+    font-size: 2rem;
+    }
+    .status-panel, .config-panel {
+    position: relative;
+    margin: 20px auto;
+    max-width: 100%;
+    }
+    .ritual-section {
+    padding: 20px;
+    margin: 20px 10px;
+    }
+}
